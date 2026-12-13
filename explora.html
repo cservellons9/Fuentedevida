@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce las instalaciones de Fuente de Vida a través de nuestro recorrido por áreas.">
+    <title>Explora | Fuente de Vida</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/explora.css">
+<link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+    <header class="site-header">
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a class="site-logo" href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+    <button class="site-menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="site-links" id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="productos-servicios.html">Agua a domicilio</a></li>
+      <li><a href="explora.html">Tour virtual</a></li>
+      <li><a href="Contactos.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+</header>
+    <main>
+        <section class="explora-hero">
+            <div class="hero-content">
+                <h1>Explora nuestras<br>instalaciones</h1>
+                <p>Conoce de cerca cómo trabajamos para llevar agua<br class="desktop-break"> pura y de calidad a tu hogar.</p>
+                <a href="#recorrido" class="hero-button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12L7 20V4Z" fill="currentColor"/></svg>
+                    <span>Iniciar recorrido</span>
+                </a>
+            </div>
+            <div class="hero-decoration" aria-hidden="true">
+                <svg viewBox="0 0 220 260">
+                    <path d="M110 12 C110 12 22 91 22 151 C22 207 61 245 110 245 C159 245 198 207 198 151 C198 91 110 12 110 12Z" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M58 158 C62 188 82 205 110 207" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <svg class="hero-wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 35 C180 170 390 180 590 95 C760 20 900 -20 1080 10 C1240 35 1340 90 1440 125 L1440 180 L0 180 Z" fill="#E7F7FC" stroke="#063D59" stroke-width="1.5"/>
+            </svg>
+        </section>
+
+        <section class="tour-section" id="recorrido">
+            <div class="tour-heading">
+                <span class="eyebrow">FUENTE DE VIDA</span>
+                <h2>Recorrido por nuestras instalaciones</h2>
+                <p>Selecciona un área para conocerla o avanza paso a paso por el recorrido.</p>
+            </div>
+
+            <nav class="area-menu" aria-label="Seleccionar área del recorrido">
+                <button class="area-tab is-active" type="button" data-area="0" aria-pressed="true"><span class="tab-number">01</span>Entrada</button>
+                <button class="area-tab" type="button" data-area="1" aria-pressed="false"><span class="tab-number">02</span>Despacho 1</button>
+                <button class="area-tab" type="button" data-area="2" aria-pressed="false"><span class="tab-number">03</span>Despacho 2</button>
+                <button class="area-tab" type="button" data-area="3" aria-pressed="false"><span class="tab-number">04</span>Recepción</button>
+                <button class="area-tab" type="button" data-area="4" aria-pressed="false"><span class="tab-number">05</span>Centro de control</button>
+            </nav>
+
+            <article class="tour-card" aria-live="polite">
+                <div class="tour-image-column">
+                    <div class="main-image-wrap">
+                        <div id="main-photo" class="photo-placeholder photo-placeholder--tour" aria-label="Fotografía del área seleccionada"></div>
+                        <span class="photo-counter" id="photo-counter">1 / 1</span>
+                    </div>
+                    <div class="thumbnail-list" id="thumbnail-list" aria-label="Fotografías de esta área"></div>
+                </div>
+                <div class="tour-info">
+                    <span class="area-kicker" id="area-kicker">ÁREA 01</span>
+                    <h3 id="area-title">Entrada</h3>
+                    <p id="area-description">Conoce el acceso principal a las instalaciones de Fuente de Vida.</p>
+                    <div class="tour-tip"><span class="tip-icon" aria-hidden="true">i</span><span id="area-detail">Desde este punto se accede a las instalaciones.</span></div>
+                    <div class="tour-controls">
+                        <button class="tour-arrow" id="previous-area" type="button" disabled><span aria-hidden="true">←</span> Anterior</button>
+                        <button class="tour-arrow next" id="next-area" type="button">Siguiente <span aria-hidden="true">→</span></button>
+                    </div>
+                    <div class="progress-track" aria-label="Progreso del recorrido"><span id="progress-fill"></span></div>
+                    <span class="progress-label" id="progress-label">Área 1 de 5</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="tour-note">
+            <div class="note-icon" aria-hidden="true">💧</div>
+            <div><h2>Conoce cómo trabajamos</h2><p>Explora cada espacio y descubre las áreas que forman parte de nuestras operaciones y atención.</p></div>
+        </section>
+    </main>
+    <footer class="fvd-footer">
+  <svg class="fvd-footer__wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,105 C180,165 360,165 520,112 C680,58 690,12 880,28 C1080,45 1190,105 1440,82 L1440,180 L0,180 Z"></path>
+  </svg>
+  <div class="fvd-footer__inner">
+    <div class="fvd-footer__brand">
+      <a href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+      <p>Agua para tu hogar, servicio para tu tranquilidad.</p>
+    </div>
+    <div class="fvd-footer__columns">
+      <nav class="fvd-footer__column" aria-label="Empresa">
+        <h3>Empresa</h3>
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <nav class="fvd-footer__column" aria-label="Explora y servicios">
+        <h3>Explora</h3>
+        <a href="productos-servicios.html">Agua a domicilio</a>
+        <a href="explora.html">Tour virtual</a>
+        <a href="pedido.html">Realizar pedido</a>
+      </nav>
+      <div class="fvd-footer__column fvd-footer__contact">
+        <h3>Contáctanos</h3>
+        <a href="https://wa.me/50497175854" target="_blank" rel="noopener"> <span class="fvd-footer__icon" aria-hidden="true">◉</span> +504 9717-5854</a>
+        <a href="mailto:fvida776@gmail.com"><span class="fvd-footer__icon" aria-hidden="true">✉</span> fvida776@gmail.com</a>
+      </div>
+    </div>
+    <div class="fvd-footer__bottom">© <span id="fvd-year">2026</span> Fuente de Vida. Todos los derechos reservados.</div>
+  </div>
+</footer>
+    <script src="js/explora.js" defer></script>
+<script src="js/navbar.js"></script>
+</body>
+</html>

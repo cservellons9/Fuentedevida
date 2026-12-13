@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fuentes Vida</title>
+	<meta name="Description" content="">
+	<meta name="Keywords" content="">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" >
+	<link href="css/variables.css" rel="stylesheet">
+	<link href="css/contactos.css" rel="stylesheet"><link href="css/miestilo.css" rel="stylesheet"><link href="css/navbar.css" rel="stylesheet">
+	<link href="#" rel="apple-touch-icon" sizes="64x64">
+    
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+	
+	<header class="site-header">
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a class="site-logo" href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+    <button class="site-menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="site-links" id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="productos-servicios.html">Agua a domicilio</a></li>
+      <li><a href="explora.html">Tour virtual</a></li>
+      <li><a href="Contactos.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+</header>
+	
+	<section class="contactos">
+
+    <!-- Primera columna: Información -->
+    <div class="contactos-informacion">
+
+        <div class="contactos-intro">
+            <h1>Contáctanos</h1>
+
+            <p>
+                Para solicitar agua, pedir una cotización o realizar
+                cualquier otra consulta, comunícate con nosotros
+                por WhatsApp o llámanos al
+                <strong>9717-5854</strong>
+            </p>
+        </div>
+
+        <div class="contactos-consultas">
+            <h2>Consultas e Información</h2>
+
+            <p>
+                ¿Tienes preguntas sobre nuestros productos,
+                cisternas o servicios de suministro de agua?
+                Estamos disponibles para atender tus consultas,
+                brindarte información y ayudarte a encontrar la
+                solución que necesitas.
+            </p>
+
+            <p>
+                Para cotizaciones, consultas comerciales o
+                cualquier otra información, puedes escribirnos a:
+                <br>
+                <strong>fvida776@gmail.com</strong>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Segunda columna: Formulario -->
+<div class="contactos-formulario">
+
+    <h2>¿Cómo podemos ayudarte?</h2>
+
+    <form id="formulario-contacto"
+     action="https://formsubmit.co/ajax/fvida776@gmail.com"
+      method="POST">
+
+        <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre"
+                   placeholder="Escribe tu nombre" required>
+        </div>
+
+        <div class="campo">
+            <label for="telefono">Número de teléfono</label>
+            <input type="tel" id="telefono" name="telefono"
+                   placeholder="Ej. 9999-9999" required>
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo electrónico (Opcional)</label>
+            <input type="email" id="correo" name="correo"
+                   placeholder="ejemplo@correo.com">
+        </div>
+
+        <div class="campo">
+            <label for="servicio">¿Qué servicio te interesa?</label>
+            <select id="servicio" name="servicio" required>
+    <option value="">Selecciona lo que necesitas</option>
+
+    <optgroup label="Cisternas">
+        <option value="Cisterna de 27 barriles">Cisterna de 27 barriles</option>
+        <option value="Cisterna de 50 barriles">Cisterna de 50 barriles</option>
+        <option value="Cisterna de 52 barriles">Cisterna de 52 barriles</option>
+    </optgroup>
+
+    <optgroup label="Servicios">
+        <option value="Servicio a domicilio de agua">
+            Servicio a domicilio de agua
+        </option>
+    </optgroup>
+
+    <option value="Otro">Otro</option>
+</select>
+        </div>
+
+        <div class="campo">
+            <label for="direccion">Dirección de entrega</label>
+            <input type="text" id="direccion" name="direccion"
+                   placeholder="Escribe tu dirección">
+        </div>
+
+        <div class="campo">
+            <label for="mensaje">Mensaje (Opcional)</label>
+            <textarea id="mensaje" name="mensaje"
+                      placeholder="Cuéntanos qué necesitas..."
+                      rows="4" ></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar">
+            Enviar consulta
+        </button>
+
+        <p id="mensaje-estado" role="status"></p>
+
+    </form>
+
+</div>
+
+</section>
+  
+
+
+   <footer class="fvd-footer">
+  <svg class="fvd-footer__wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,105 C180,165 360,165 520,112 C680,58 690,12 880,28 C1080,45 1190,105 1440,82 L1440,180 L0,180 Z"></path>
+  </svg>
+  <div class="fvd-footer__inner">
+    <div class="fvd-footer__brand">
+      <a href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+      <p>Agua para tu hogar, servicio para tu tranquilidad.</p>
+    </div>
+    <div class="fvd-footer__columns">
+      <nav class="fvd-footer__column" aria-label="Empresa">
+        <h3>Empresa</h3>
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <nav class="fvd-footer__column" aria-label="Explora y servicios">
+        <h3>Explora</h3>
+        <a href="productos-servicios.html">Agua a domicilio</a>
+        <a href="explora.html">Tour virtual</a>
+        <a href="pedido.html">Realizar pedido</a>
+      </nav>
+      <div class="fvd-footer__column fvd-footer__contact">
+        <h3>Contáctanos</h3>
+        <a href="https://wa.me/50497175854" target="_blank" rel="noopener"> <span class="fvd-footer__icon" aria-hidden="true">◉</span> +504 9717-5854</a>
+        <a href="mailto:fvida776@gmail.com"><span class="fvd-footer__icon" aria-hidden="true">✉</span> fvida776@gmail.com</a>
+      </div>
+    </div>
+    <div class="fvd-footer__bottom">© <span id="fvd-year">2026</span> Fuente de Vida. Todos los derechos reservados.</div>
+  </div>
+</footer>
+	
+   
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	
+	
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-0S406Q9CBS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-0S406Q9CBS');
+</script>
+<script>
+const formulario = document.getElementById("formulario-contacto");
+const mensajeEstado = document.getElementById("mensaje-estado");
+
+formulario.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    mensajeEstado.textContent = "Enviando consulta...";
+
+    try {
+        const respuesta = await fetch(formulario.action, {
+            method: "POST",
+            body: new FormData(formulario),
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const datos = await respuesta.json();
+
+        if (respuesta.ok && datos.success) {
+            mensajeEstado.textContent =
+                "¡Consulta enviada con éxito! Gracias por comunicarte con Fuentes de Vida.";
+
+            formulario.reset();
+        } else {
+            mensajeEstado.textContent =
+                "No se pudo enviar la consulta. Inténtalo nuevamente.";
+        }
+
+    } catch (error) {
+        mensajeEstado.textContent =
+            "Ocurrió un error al enviar la consulta. Inténtalo nuevamente.";
+    }
+});
+</script>
+
+<script src="js/navbar.js"></script>
+</body>
+</html>

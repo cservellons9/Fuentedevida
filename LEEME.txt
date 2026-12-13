@@ -1,0 +1,42 @@
+FUENTE DE VIDA — PROYECTO WEB INTEGRADO
+
+INICIO
+1. Extrae toda la carpeta FuenteDeVidaCompleto (no separes sus archivos).
+2. Abre index.html con Live Server o un servidor local.
+3. Navega desde el menú entre Inicio, Nosotros, Productos y Servicios, Explora y Contactos.
+
+ARCHIVOS PRINCIPALES
+- index.html: Inicio (contenido de Vivian, con su CSS separado como inicio.css).
+- nosotros.html + css/nosotros.css: sección Nosotros.
+- productos-servicios.html + css/miestilo.css: catálogo y capacidades de cisternas.
+- explora.html + css/explora.css + js/explora.js: recorrido por cinco áreas.
+- Contactos.html: formulario de contacto.
+- pedido.html + js/pedido.js: formulario de pedido, mapa y flujo de WhatsApp.
+- css/variables.css: identidad visual compartida.
+- css/navbar.css + js/navbar.js: navegación común.
+
+IMPORTANTE
+- Se conservaron los formularios y el flujo de pedido que venían en los archivos originales. El pago en línea aparece deshabilitado en el código original; el flujo de WhatsApp se mantiene.
+- La foto del equipo no estaba entre los archivos entregados; se dejó una ilustración temporal equipo-pendiente.svg. Sustitúyela por la fotografía real cuando la tengan.
+- Algunas imágenes faltantes de Inicio/Productos se reemplazaron con fotografías reales que sí se entregaron (entrada, camiones, recepción y tanques). Revisa si el equipo tiene los originales de Banner, Descripción, camión recortado y galería para sustituirlas.
+- Las páginas Contactos y Nosotros contenían datos de contacto distintos. Se unificaron los enlaces visibles usando los datos que aparecen en la página Nosotros: +504 9717-5854 y fvida776@gmail.com. Confirmen con la empresa que sean los datos vigentes antes de publicar.
+- La página de pedido solicita Leaflet desde CDN y el formulario de contacto utiliza FormSubmit; esas funciones requieren conexión a internet.
+- No se incluyó Owl Carousel ni jQuery porque no son necesarios para el contenido que actualmente se muestra en Inicio.
+
+
+CORRECCIONES SOLICITADAS (13-12-2026)
+- Los espacios con borde punteado y etiqueta FOTOGRAFÍA PENDIENTE son marcadores: reemplázalos por fotos reales cuando estén listas.
+- La galería de inicio muestra sus textos desde el principio; hover queda como efecto visual.
+- El menú principal queda en este orden: Nosotros, Agua a domicilio, Tour virtual y Contáctanos. El logotipo lleva al inicio.
+- En Productos, el espacio de servicio a domicilio es una sola zona de fotografía, sin fondo adicional ni foto duplicada.
+- Explora incluye selección de cinco áreas, miniaturas/espacios para fotos, navegación anterior/siguiente y barra de progreso.
+- Las fotografías originales se conservan en img/ e img/explora/ como referencia para colocarlas después.
+
+
+IMÁGENES: DÓNDE PEGAR TUS ENLACES
+- Inicio: index.html, busca PEGA_AQUI_ENLACE_FOTO_...
+- Agua a domicilio y cisternas: productos-servicios.html.
+- Nosotros: nosotros.html.
+- Tour virtual: js/explora.js, dentro de cada objeto photos, reemplaza el valor src.
+- En todas las páginas, reemplaza solo el texto PEGA_AQUI... por una URL completa (https://...) o una ruta local como img/mi-foto.jpg.
+- No cambies las comillas ni el resto del código.

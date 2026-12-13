@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuentes de vida | Realizar pedido</title>
+
+  <link rel="stylesheet" href="css/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/miestilo.css" type="text/css"><link rel="stylesheet" href="css/navbar.css">
+  <!-- Mapa (Leaflet + OpenStreetMap) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+  <header class="site-header">
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a class="site-logo" href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+    <button class="site-menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="site-links" id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="productos-servicios.html">Agua a domicilio</a></li>
+      <li><a href="explora.html">Tour virtual</a></li>
+      <li><a href="Contactos.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <main class="seccion-pedido">
+
+    <form id="form-pedido" novalidate autocomplete="on" method="post" action="#">
+
+      <!-- ============ 1. PUNTO DE ENTREGA ============ -->
+      <section class="bloque-entrega" aria-labelledby="titulo-entrega">
+        <div class="container contenedor-form">
+          <a class="enlace-volver" href="productos-servicios.html">&larr; Volver a Productos y Servicios</a>
+
+          <p class="seleccion-actual" id="seleccion-actual" hidden>
+            Tu selección: <strong id="seleccion-nombre"></strong>
+          </p>
+
+          <h1 class="titulo-seccion titulo-claro" id="titulo-entrega">Seleccionar punto de entrega</h1>
+
+          <div id="mapa" class="mapa-entrega" role="application"
+            aria-label="Mapa para seleccionar el punto de entrega. Toca o haz clic sobre el mapa para colocar el marcador."></div>
+
+          <div class="mapa-acciones">
+            <button type="button" class="btn-ubicacion" id="btn-ubicacion">Usar mi ubicación</button>
+            <span class="mapa-estado" id="mapa-estado" aria-live="polite">Toca el mapa para marcar dónde entregamos.</span>
+          </div>
+          <div class="error-msg error-claro" id="entrega-error" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ============ 2. INFORMACIÓN ADICIONAL ============ -->
+      <section class="bloque-datos" aria-labelledby="titulo-datos">
+        <div class="container contenedor-form">
+          <h2 class="titulo-seccion" id="titulo-datos">Información adicional</h2>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="telefono" class="visually-hidden">Número de teléfono</label>
+              <input type="tel" id="telefono" name="telefono" class="campo" placeholder="Número de teléfono"
+                autocomplete="tel-national" inputmode="tel" maxlength="20" required aria-describedby="telefono-error">
+              <div class="error-msg" id="telefono-error" aria-live="polite"></div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="nombre" class="visually-hidden">Nombre completo</label>
+              <input type="text" id="nombre" name="nombre" class="campo" placeholder="Nombre completo"
+                autocomplete="name" maxlength="80" required aria-describedby="nombre-error">
+              <div class="error-msg" id="nombre-error" aria-live="polite"></div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label for="correo" class="visually-hidden">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" class="campo" placeholder="Correo electrónico"
+                autocomplete="email" maxlength="120" required aria-describedby="correo-error">
+              <div class="error-msg" id="correo-error" aria-live="polite"></div>
+            </div>
+
+            <div class="col-12">
+              <label for="direccion" class="visually-hidden">Dirección o referencia de entrega</label>
+              <input type="text" id="direccion" name="direccion" class="campo"
+                placeholder="Dirección o referencia de entrega"
+                autocomplete="street-address" maxlength="160" required aria-describedby="direccion-error">
+              <div class="error-msg" id="direccion-error" aria-live="polite"></div>
+            </div>
+
+            <div class="col-12">
+              <label for="notas" class="visually-hidden">Información extra para facilitar la entrega (opcional)</label>
+              <textarea id="notas" name="notas" class="campo campo-area" rows="6" maxlength="500"
+                placeholder="Información extra para facilitar la entrega (Opcional)"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. MÉTODO DE PAGO ============ -->
+      <section class="bloque-pago" aria-labelledby="titulo-pago">
+        <div class="container contenedor-form">
+          <h2 class="titulo-seccion" id="titulo-pago">Método de pago</h2>
+
+          <p class="etiqueta-proximamente" id="etiqueta-sitio">Pago en el sitio web · Próximamente</p>
+
+          <!-- Pago en el sitio: apagado por ahora (se activa en js/pedido.js con PAGO_EN_SITIO_ACTIVO) -->
+          <fieldset id="pago-sitio" class="pago-apagado" disabled>
+            <legend class="visually-hidden">Pago en el sitio web (no disponible por ahora)</legend>
+
+          <div class="opciones-pago" role="radiogroup" aria-labelledby="titulo-pago">
+            <label class="opcion-pago">
+              <input type="radio" name="metodo_pago" value="tarjeta" checked>
+              <span>Tarjeta de crédito o débito</span>
+            </label>
+            <label class="opcion-pago">
+              <input type="radio" name="metodo_pago" value="transferencia">
+              <span>Transferencia</span>
+            </label>
+          </div>
+
+          <!-- ---- Panel: tarjeta ---- -->
+          <div class="panel-pago" id="panel-tarjeta">
+            <p class="aviso-seguro">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              <span>Pago seguro. Tus datos de pago se envían cifrados y no se almacenan en nuestros servidores.</span>
+            </p>
+
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="tarjeta-nombre" class="visually-hidden">Nombre que aparece en la tarjeta</label>
+                <input type="text" id="tarjeta-nombre" class="campo" placeholder="Nombre que aparece en la tarjeta"
+                  autocomplete="cc-name" maxlength="60" aria-describedby="tarjeta-nombre-error">
+                <div class="error-msg" id="tarjeta-nombre-error" aria-live="polite"></div>
+              </div>
+
+              <div class="col-12">
+                <label for="tarjeta-numero" class="visually-hidden">Número de tarjeta</label>
+                <input type="text" id="tarjeta-numero" class="campo" placeholder="Número de tarjeta"
+                  autocomplete="cc-number" inputmode="numeric" maxlength="23" aria-describedby="tarjeta-numero-error">
+                <div class="error-msg" id="tarjeta-numero-error" aria-live="polite"></div>
+              </div>
+
+              <div class="col-6">
+                <label for="tarjeta-exp" class="visually-hidden">Fecha de vencimiento (MM/AA)</label>
+                <input type="text" id="tarjeta-exp" class="campo" placeholder="MM/AA"
+                  autocomplete="cc-exp" inputmode="numeric" maxlength="5" aria-describedby="tarjeta-exp-error">
+                <div class="error-msg" id="tarjeta-exp-error" aria-live="polite"></div>
+              </div>
+
+              <div class="col-6">
+                <label for="tarjeta-cvv" class="visually-hidden">Código de seguridad (CVV)</label>
+                <input type="password" id="tarjeta-cvv" class="campo" placeholder="CVV"
+                  autocomplete="cc-csc" inputmode="numeric" maxlength="4" aria-describedby="tarjeta-cvv-error">
+                <div class="error-msg" id="tarjeta-cvv-error" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- Panel: transferencia ---- -->
+          <div class="panel-pago" id="panel-transferencia" hidden>
+            <p class="aviso-seguro">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              <span>Realiza la transferencia a la cuenta de abajo y adjunta tu comprobante. Confirmaremos tu pedido al verificar el pago.</span>
+            </p>
+
+            <dl class="datos-banco">
+              <dt>Banco</dt><dd>[Nombre del banco]</dd>
+              <dt>Número de cuenta</dt><dd>[Número de cuenta]</dd>
+              <dt>Titular</dt><dd>[Nombre del titular]</dd>
+            </dl>
+
+            <label for="comprobante" class="etiqueta-archivo">Comprobante de transferencia (JPG, PNG o PDF, máx. 5 MB)</label>
+            <input type="file" id="comprobante" name="comprobante" class="campo campo-archivo"
+              accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" aria-describedby="comprobante-error">
+            <div class="error-msg" id="comprobante-error" aria-live="polite"></div>
+          </div>
+
+          <!-- ---- Términos ---- -->
+          <div class="terminos">
+            <label class="check-terminos">
+              <input type="checkbox" id="terminos" name="terminos" required aria-describedby="terminos-error">
+              <span>He leído y acepto los <a href="#" target="_blank" rel="noopener">términos y condiciones</a>
+                y la <a href="#" target="_blank" rel="noopener">política de privacidad</a>.</span>
+            </label>
+            <div class="error-msg" id="terminos-error" aria-live="polite"></div>
+          </div>
+          </fieldset>
+
+          <!-- Campos ocultos -->
+          <input type="hidden" id="cisterna" name="cisterna" value="">
+          <input type="hidden" id="lat" name="lat" value="">
+          <input type="hidden" id="lng" name="lng" value="">
+          <!-- Trampa para bots: una persona nunca lo ve ni lo llena -->
+          <div class="trampa" aria-hidden="true">
+            <label>No llenar este campo
+              <input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="acciones-pedido">
+            <p class="aviso-no-disponible" id="aviso-pago-sitio">
+              <strong>Por ahora el pago en el sitio web no está disponible.</strong>
+              Mientras tanto, realiza tu pedido por WhatsApp.
+            </p>
+
+            <div class="estado-pedido" id="estado-pedido" role="alert" aria-live="assertive"></div>
+
+            <div class="botones-pedido">
+              <!-- Se activa junto con el pago en el sitio: JS lo cambia a type="submit" -->
+              <button type="button" class="btn-pedido btn-apagado" id="btn-pedido" aria-disabled="true" aria-describedby="aviso-pago-sitio">Realizar pedido y pagar</button>
+              <button type="button" class="btn-pedido btn-whatsapp" id="btn-whatsapp">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21l1.65-4.9A8.5 8.5 0 1 1 8 19.4L3 21z"/>
+                <path d="M9 9.5c.5 2.5 2.5 4.5 5 5l1.2-1.2-1.7-1-.8.6c-.9-.4-1.6-1.1-2-2l.6-.8-1-1.7L9 9.500z"/>
+              </svg>
+                Enviar pedido por WhatsApp
+              </button>
+            </div>
+
+            <p class="nota-pedido">
+              Con WhatsApp se abrirá una conversación con tu pedido ya escrito. Tu pedido se recibe
+              cuando envías ese mensaje, y ahí mismo coordinamos el pago. No pidas ni envíes datos
+              de tarjeta por ese medio.
+            </p>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <!-- Confirmación: pedido por WhatsApp -->
+    <section class="bloque-datos confirmacion" id="confirmacion-whatsapp" tabindex="-1" hidden>
+      <div class="container contenedor-form text-center">
+        <h2 class="titulo-seccion">Casi listo: envía el mensaje en WhatsApp</h2>
+        <p>Se abrió WhatsApp con tu pedido. <strong>Presiona "Enviar" allá</strong> para que lo recibamos y lo confirmemos contigo.</p>
+        <p>Si no se abrió, usa este botón:</p>
+        <a class="btn-pedido btn-whatsapp d-inline-flex text-decoration-none" id="enlace-whatsapp" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <p class="mt-4"><a href="productos-servicios.html">Volver a Productos y Servicios</a></p>
+      </div>
+    </section>
+
+    <!-- Confirmación: pago en el sitio -->
+    <section class="bloque-datos confirmacion" id="confirmacion" tabindex="-1" hidden>
+      <div class="container contenedor-form text-center">
+        <h2 class="titulo-seccion">¡Pedido recibido!</h2>
+        <p>Gracias por tu compra. Te contactaremos al número que indicaste para confirmar la entrega.</p>
+        <a class="btn-pedido d-inline-block text-decoration-none" href="productos-servicios.html">Volver a Productos y Servicios</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fvd-footer">
+  <svg class="fvd-footer__wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,105 C180,165 360,165 520,112 C680,58 690,12 880,28 C1080,45 1190,105 1440,82 L1440,180 L0,180 Z"></path>
+  </svg>
+  <div class="fvd-footer__inner">
+    <div class="fvd-footer__brand">
+      <a href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+      <p>Agua para tu hogar, servicio para tu tranquilidad.</p>
+    </div>
+    <div class="fvd-footer__columns">
+      <nav class="fvd-footer__column" aria-label="Empresa">
+        <h3>Empresa</h3>
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <nav class="fvd-footer__column" aria-label="Explora y servicios">
+        <h3>Explora</h3>
+        <a href="productos-servicios.html">Agua a domicilio</a>
+        <a href="explora.html">Tour virtual</a>
+        <a href="pedido.html">Realizar pedido</a>
+      </nav>
+      <div class="fvd-footer__column fvd-footer__contact">
+        <h3>Contáctanos</h3>
+        <a href="https://wa.me/50497175854" target="_blank" rel="noopener"> <span class="fvd-footer__icon" aria-hidden="true">◉</span> +504 9717-5854</a>
+        <a href="mailto:fvida776@gmail.com"><span class="fvd-footer__icon" aria-hidden="true">✉</span> fvida776@gmail.com</a>
+      </div>
+    </div>
+    <div class="fvd-footer__bottom">© <span id="fvd-year">2026</span> Fuente de Vida. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/pedido.js"></script>
+<script src="js/navbar.js"></script>
+</body>
+
+</html>

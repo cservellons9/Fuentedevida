@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fuentes de vida | Productos y Servicios</title>
+
+  <!-- Bootstrap primero, para que miestilo.css pueda sobrescribirlo -->
+  <link rel="stylesheet" href="css/bootstrap.css" type="text/css">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/miestilo.css" type="text/css"><link rel="stylesheet" href="css/navbar.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+  <header class="site-header">
+  <nav class="site-nav" aria-label="Navegación principal">
+    <a class="site-logo" href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+    <button class="site-menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="site-links" id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="productos-servicios.html">Agua a domicilio</a></li>
+      <li><a href="explora.html">Tour virtual</a></li>
+      <li><a href="Contactos.html">Contáctanos</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <main id="productos" class="seccion-productos">
+    <div class="container">
+
+      <!-- PRESENTACIÓN: SERVICIO A DOMICILIO -->
+      <h1 class="titulo-seccion" id="domicilio">Agua a domicilio</h1>
+
+      <article class="card-domicilio mb-5">
+        <!-- FOTO AGUA A DOMICILIO: reemplaza src por el enlace de tu fotografía -->
+        <img class="photo-slot photo-slot--domicilio" src="img/tegucigalpa 2.jpeg" alt="Servicio de agua a domicilio">
+        <p class="card-domicilio__texto">
+          Ofrecemos servicio de agua potable que necesite, ya sea residencial, comercial,
+          industrial, construcciones, hoteles, etc. Jamás se quede sin agua.
+        </p>
+        <a href="pedido.html?cisterna=domicilio" class="stretched-link" aria-label="Pedir servicio a domicilio de venta de agua"></a>
+      </article>
+
+      <!-- CISTERNAS -->
+      <h2 class="titulo-seccion">Cisternas de agua</h2>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card-cisterna card-cisterna--chica">
+            <!-- FOTO CISTERNA 27: reemplaza src por el enlace de la fotografía correspondiente -->
+            <img class="photo-slot photo-slot--cisterna" src="img/camion_sin_fondo.png" alt="Cisterna de 27 barriles">
+            <p class="card-cisterna__capacidad">Capacidad: 27 Barriles</p>
+            <a href="pedido.html?cisterna=27" class="stretched-link" aria-label="Pedir cisterna de 27 barriles"></a>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card-cisterna card-cisterna--media">
+            <!-- FOTO CISTERNA 50: reemplaza src por el enlace de la fotografía correspondiente -->
+            <img class="photo-slot photo-slot--cisterna" src="img/camion_sin_fondo.png" alt="Cisterna de 50 barriles">
+            <p class="card-cisterna__capacidad">Capacidad: 50 Barriles</p>
+            <a href="pedido.html?cisterna=50" class="stretched-link" aria-label="Pedir cisterna de 50 barriles"></a>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card-cisterna card-cisterna--grande">
+            <!-- FOTO CISTERNA 52: reemplaza src por el enlace de la fotografía correspondiente -->
+            <img class="photo-slot photo-slot--cisterna" src="img/camion_sin_fondo.png" alt="Cisterna de 52 barriles">
+            <p class="card-cisterna__capacidad">Capacidad: 52 Barriles</p>
+            <a href="pedido.html?cisterna=52" class="stretched-link" aria-label="Pedir cisterna de 52 barriles"></a>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="card-cisterna card-cisterna--muy-grande">
+            <!-- FOTO CISTERNA 80: reemplaza src por el enlace de la fotografía correspondiente -->
+            <img class="photo-slot photo-slot--cisterna" src="img/camion_sin_fondo.png" alt="Cisterna de 80 barriles">
+            <p class="card-cisterna__capacidad">Capacidad: 80 Barriles</p>
+            <a href="pedido.html?cisterna=80" class="stretched-link" aria-label="Pedir cisterna de 80 barriles"></a>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="fvd-footer">
+  <svg class="fvd-footer__wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,105 C180,165 360,165 520,112 C680,58 690,12 880,28 C1080,45 1190,105 1440,82 L1440,180 L0,180 Z"></path>
+  </svg>
+  <div class="fvd-footer__inner">
+    <div class="fvd-footer__brand">
+      <a href="index.html" aria-label="Fuente de Vida - Inicio"><img src="img/logo.png" alt="Fuente de Vida"></a>
+      <p>Agua para tu hogar, servicio para tu tranquilidad.</p>
+    </div>
+    <div class="fvd-footer__columns">
+      <nav class="fvd-footer__column" aria-label="Empresa">
+        <h3>Empresa</h3>
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <nav class="fvd-footer__column" aria-label="Explora y servicios">
+        <h3>Explora</h3>
+        <a href="productos-servicios.html">Agua a domicilio</a>
+        <a href="explora.html">Tour virtual</a>
+        <a href="pedido.html">Realizar pedido</a>
+      </nav>
+      <div class="fvd-footer__column fvd-footer__contact">
+        <h3>Contáctanos</h3>
+        <a href="https://wa.me/50497175854" target="_blank" rel="noopener"> <span class="fvd-footer__icon" aria-hidden="true">◉</span> +504 9717-5854</a>
+        <a href="mailto:fvida776@gmail.com"><span class="fvd-footer__icon" aria-hidden="true">✉</span> fvida776@gmail.com</a>
+      </div>
+    </div>
+    <div class="fvd-footer__bottom">© <span id="fvd-year">2026</span> Fuente de Vida. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/navbar.js"></script>
+</body>
+
+</html>

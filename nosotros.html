@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | Fuente de Vida</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Tipografía Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/nosotros.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Navegación principal">
+
+      <a class="site-logo" href="index.html" aria-label="Fuente de Vida - Inicio">
+        <img src="img/logo.png" alt="Fuente de Vida">
+      </a>
+
+      <button
+        class="site-menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav-links">
+        ☰
+      </button>
+
+      <ul class="site-links" id="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="productos-servicios.html">Agua a domicilio</a></li>
+        <li><a href="explora.html">Tour virtual</a></li>
+        <li><a href="Contactos.html">Contáctanos</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="nosotros-hero">
+
+      <div class="nosotros-hero__contenido">
+
+        <div class="nosotros-hero__texto">
+          <h1 class="nosotros-hero__titulo">NOSOTROS</h1>
+
+          <p class="nosotros-hero__descripcion">
+            Somos una empresa hondureña dedicada al abastecimiento de agua potable,
+            brindando un servicio confiable, seguro y de calidad.
+          </p>
+
+          <a href="Contactos.html" class="nosotros-boton">
+            Contáctanos
+          </a>
+        </div>
+
+        <!-- IMAGEN CON ESQUINAS REDONDEADAS -->
+        <img
+          class="nosotros-hero__logo"
+          src="img/Contáctanos.png"
+          alt="Ilustración de los trabajadores de Fuente de Vida">
+
+      </div>
+
+      <svg class="nosotros-hero__ola" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C240,140 520,10 780,50 C1040,90 1240,150 1440,30 L1440,160 L0,160 Z"></path>
+      </svg>
+
+    </section>
+
+    <!-- NUESTRA HISTORIA -->
+    <section class="nosotros-historia">
+
+      <img
+        class="photo-slot nosotros-historia__foto"
+        src="img/Agua-domicilio.jpeg"
+        alt="Equipo de Fuente de Vida">
+
+      <div class="nosotros-historia__texto">
+        <h2 class="nosotros-subtitulo">NUESTRA HISTORIA</h2>
+
+        <p>
+          En Fuente de Vida S. de R.L. nos especializamos en el llenado y distribución
+          de agua potable mediante cisternas, para hogares, negocios y comunidades en Honduras.
+          <br>
+          Nuestro trabajo nace del compromiso de llevar agua limpia y segura a más familias.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- NUESTROS SERVICIOS -->
+    <section class="nosotros-servicios">
+
+      <h2 class="nosotros-subtitulo nosotros-subtitulo--centrado">
+        NUESTROS SERVICIOS
+      </h2>
+
+      <div class="nosotros-servicios__lista">
+
+        <article class="nosotros-card">
+          <i class="fa-solid fa-droplet nosotros-card__icono"></i>
+          <h3>Agua de Calidad</h3>
+          <p>Agua limpia y segura, en todo momento.</p>
+        </article>
+
+        <article class="nosotros-card">
+          <i class="fa-solid fa-truck-fast nosotros-card__icono"></i>
+          <h3>Servicio a Domicilio</h3>
+          <p>Llevamos agua potable hasta tu hogar o negocio.</p>
+        </article>
+
+        <article class="nosotros-card">
+          <i class="fa-solid fa-truck nosotros-card__icono"></i>
+          <h3>Cisternas de Diferentes Capacidades</h3>
+          <p>Contamos con cisternas de varios tamaños para cubrir tus necesidades.</p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- NUESTRO COMPROMISO -->
+    <section class="nosotros-compromiso">
+
+      <div class="nosotros-compromiso__caja">
+
+        <h2 class="nosotros-compromiso__etiqueta">
+          NUESTRO COMPROMISO
+        </h2>
+
+        <h3 class="nosotros-compromiso__titulo">
+          Tu bienestar,<br>nuestra prioridad
+        </h3>
+
+        <p>
+          En Fuente de Vida trabajamos con responsabilidad, puntualidad y un servicio
+          de excelencia, porque creemos que el acceso al agua es esencial para una vida saludable.
+        </p>
+
+      </div>
+
+      <img
+        class="nosotros-compromiso__foto"
+        src="img/fotocamion.jpeg"
+        alt="Cisterna de Fuente de Vida">
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="fvd-footer">
+
+    <svg class="fvd-footer__wave" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,105 C180,165 360,165 520,112 C680,58 690,12 880,28 C1080,45 1190,105 1440,82 L1440,180 L0,180 Z"></path>
+    </svg>
+
+    <div class="fvd-footer__inner">
+
+      <div class="fvd-footer__brand">
+        <a href="index.html" aria-label="Fuente de Vida - Inicio">
+          <img src="img/logo.png" alt="Fuente de Vida">
+        </a>
+
+        <p>Agua para tu hogar, servicio para tu tranquilidad.</p>
+      </div>
+
+      <div class="fvd-footer__columns">
+
+        <nav class="fvd-footer__column" aria-label="Empresa">
+          <h3>Empresa</h3>
+          <a href="index.html">Inicio</a>
+          <a href="nosotros.html">Nosotros</a>
+        </nav>
+
+        <nav class="fvd-footer__column" aria-label="Explora y servicios">
+          <h3>Explora</h3>
+          <a href="productos-servicios.html">Agua a domicilio</a>
+          <a href="explora.html">Tour virtual</a>
+          <a href="pedido.html">Realizar pedido</a>
+        </nav>
+
+        <div class="fvd-footer__column fvd-footer__contact">
+          <h3>Contáctanos</h3>
+
+          <a href="https://wa.me/50497175854" target="_blank" rel="noopener">
+            <span class="fvd-footer__icon" aria-hidden="true">◉</span>
+            +504 9717-5854
+          </a>
+
+          <a href="mailto:fvida776@gmail.com">
+            <span class="fvd-footer__icon" aria-hidden="true">✉</span>
+            fvida776@gmail.com
+          </a>
+        </div>
+
+      </div>
+
+      <div class="fvd-footer__bottom">
+        © <span id="fvd-year">2026</span> Fuente de Vida. Todos los derechos reservados.
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="js/navbar.js"></script>
+
+</body>
+</html>
