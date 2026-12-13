@@ -1,0 +1,27 @@
+
+/* =====================================
+   FUENTE DE VIDA
+   VARIABLES GLOBALES
+===================================== */
+
+:root {
+
+    /* COLORES PRINCIPALES */
+    --color-primary: #087DB5;
+    --color-secondary: #49BCE5;
+
+    /* FONDOS */
+    --color-bg: #E7F7FC;
+    --color-white: #FDFDFD;
+
+    /* TIPOGRAFÍA */
+    --font-primary: 'Inter', sans-serif;
+
+    /* PESOS */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    --font-extrabold: 800;
+
+}

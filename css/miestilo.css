@@ -1,0 +1,696 @@
+:root {
+
+    /* COLORES PRINCIPALES */
+    --color-primary: #087DB5;
+    --color-secondary: #49BCE5;
+
+    /* FONDOS */
+    --color-bg: #E7F7FC;
+    --color-white: #FDFDFD;
+
+    /* TIPOGRAFÍA */
+    --font-primary: 'Inter', sans-serif;
+
+    /* PESOS */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    --font-extrabold: 800;
+
+}
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+body {
+    font-family: var(--font-primary);
+    font-weight: var(--font-regular);
+    background-color: var(--color-bg);
+    color: #0B3A5B;
+}
+
+/* ==========================================================
+   HEADER (solo logo; la navegación la une quien arme el sitio completo)
+   ========================================================== */
+.header-sitio {
+    background-color: var(--color-white);
+    box-shadow: 0 2px 12px rgba(8, 125, 181, 0.15);
+    padding: 0.5rem 0;
+}
+
+.logo-header {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
+/* ==========================================================
+   PRODUCTOS Y SERVICIOS
+   ========================================================== */
+.seccion-productos {
+    --color-titulo: #0B3A5B;
+    padding: 2rem 0 3.5rem;
+}
+
+.titulo-seccion {
+    color: var(--color-titulo);
+    font-weight: var(--font-bold);
+    font-size: 1.15rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ---------- Tarjeta de cisterna ---------- */
+.card-cisterna {
+    position: relative;
+    background-color: var(--color-white);
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3.3;
+    box-shadow: 0 6px 18px rgba(8, 125, 181, 0.12);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.card-cisterna:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(8, 125, 181, 0.2);
+}
+
+/* Ola azul inferior */
+.card-cisterna::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--ola-altura, 42%);
+    background: var(--color-primary);
+    border-top-left-radius: 55% 100%;
+    z-index: 1;
+}
+
+/* Mientras más barriles, más alta la ola azul */
+.card-cisterna--chica      { --ola-altura: 34%; }
+.card-cisterna--media      { --ola-altura: 48%; }
+.card-cisterna--grande     { --ola-altura: 62%; }
+.card-cisterna--muy-grande { --ola-altura: 78%; }
+
+.card-cisterna__img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 78%;
+    object-fit: cover;
+    object-position: center 52%;
+}
+
+.card-cisterna__capacidad {
+    position: absolute;
+    z-index: 3;
+    left: 1.75rem;
+    bottom: 0.9rem;
+    margin: 0;
+    color: var(--color-white);
+    font-weight: var(--font-semibold);
+    font-size: 1rem;
+}
+
+/* ---------- Servicio a domicilio ---------- */
+.card-domicilio {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* Si agregan img/ciudad.webp se usa de fondo; si no, queda el degradado */
+    background:
+        url("../img/ciudad.webp") center / cover no-repeat,
+        linear-gradient(180deg, var(--color-secondary), var(--color-bg));
+    box-shadow: 0 6px 18px rgba(8, 125, 181, 0.12);
+}
+
+.card-domicilio__img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(100%, 520px);
+    height: 78%;
+    object-fit: cover;
+    object-position: center 52%;
+}
+
+.card-domicilio__texto {
+    position: relative;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--color-white);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.footer-sitio {
+    position: relative;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 2.5rem 0 2rem;
+    margin-top: 6rem; /* deja espacio para el logo y la ola sobre el footer */
+}
+
+/* Ola superior del footer */
+.footer-sitio::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -60px;
+    height: 61px;
+    background: var(--color-primary);
+    border-top-left-radius: 100% 100%;
+}
+
+.footer-logo-wrap {
+    position: relative;
+    height: 0;
+}
+
+/* El logo flota sobre la ola, en la zona clara de la página */
+.footer-logo {
+    position: absolute;
+    right: 0;
+    bottom: 3.75rem; /* la ola sube 60px sobre el footer */
+    height: 76px;
+    width: auto;
+}
+
+.footer-titulo {
+    color: var(--color-secondary);
+    font-weight: var(--font-semibold);
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.footer-lista {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-lista li {
+    margin-bottom: 0.4rem;
+}
+
+.footer-lista a {
+    color: var(--color-white);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: var(--font-medium);
+}
+
+.footer-lista a:hover {
+    text-decoration: underline;
+}
+
+.footer-contacto a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+@media (min-width: 768px) {
+    .titulo-seccion { font-size: 1.5rem; }
+    .card-domicilio { min-height: 340px; }
+    .card-domicilio__texto { font-size: 1rem; padding: 1.25rem 2rem; }
+}
+
+/* ==========================================================
+   TARJETAS CLICABLES (llevan a pedido.html)
+   ========================================================== */
+.card-cisterna .stretched-link::after,
+.card-domicilio .stretched-link::after {
+    z-index: 10; /* por encima del camión y del texto */
+    border-radius: 20px;
+}
+
+.card-cisterna .stretched-link:focus-visible::after,
+.card-domicilio .stretched-link:focus-visible::after {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: -3px;
+}
+
+.card-domicilio {
+    cursor: pointer;
+}
+
+/* ==========================================================
+   PÁGINA DE PEDIDO (pedido.html)
+   ========================================================== */
+.seccion-pedido {
+    --color-titulo: #0B3A5B;
+    --color-error: #B3261E;
+    padding: 0;
+}
+
+.contenedor-form {
+    max-width: 860px;
+}
+
+/* ---------- Bloque azul: punto de entrega ---------- */
+.bloque-entrega {
+    position: relative;
+    background-color: var(--color-primary);
+    padding: 2rem 0 5.5rem;
+}
+
+/* Ola que separa el bloque azul del fondo claro */
+.bloque-entrega::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 60px;
+    background-color: var(--color-bg);
+    border-top-right-radius: 100% 100%;
+}
+
+.titulo-claro {
+    color: var(--color-white);
+}
+
+.seleccion-actual {
+    margin: 0 0 0.75rem;
+    color: var(--color-white);
+    font-size: 0.9rem;
+}
+
+.seleccion-actual a {
+    color: var(--color-white);
+    text-underline-offset: 3px;
+}
+
+.mapa-entrega {
+    height: 340px;
+    border: 2px solid var(--color-secondary);
+    border-radius: 8px;
+    isolation: isolate; /* evita que el mapa tape el header */
+    background-color: var(--color-bg);
+}
+
+.mapa-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.btn-ubicacion {
+    background: var(--color-white);
+    color: var(--color-primary);
+    border: 0;
+    border-radius: 6px;
+    padding: 0.45rem 0.9rem;
+    font-weight: var(--font-semibold);
+    font-size: 0.85rem;
+}
+
+.btn-ubicacion:hover {
+    background: var(--color-bg);
+}
+
+.mapa-estado {
+    color: var(--color-white);
+    font-size: 0.85rem;
+}
+
+.error-claro {
+    color: #FFD9D6;
+}
+
+/* ---------- Secciones de formulario ---------- */
+.bloque-datos,
+.bloque-pago {
+    padding: 1.5rem 0 1rem;
+}
+
+.bloque-pago {
+    padding-bottom: 4.5rem; /* espacio para el logo que flota sobre el footer */
+}
+
+/* ---------- Campos ---------- */
+.campo {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--color-white);
+    border: 1.5px solid var(--color-secondary);
+    border-radius: 6px;
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    color: #0B3A5B;
+}
+
+.campo::placeholder {
+    color: #5C6F7C;
+}
+
+.campo:focus {
+    outline: 3px solid rgba(73, 188, 229, 0.45);
+    border-color: var(--color-primary);
+}
+
+.campo[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+.campo-area {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.campo-archivo {
+    padding: 0.5rem;
+}
+
+.error-msg {
+    min-height: 1.1rem;
+    margin-top: 0.25rem;
+    color: var(--color-error);
+    font-size: 0.8rem;
+    font-weight: var(--font-medium);
+}
+
+/* ---------- Método de pago ---------- */
+.opciones-pago {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.opcion-pago {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    font-weight: var(--font-medium);
+}
+
+.opcion-pago input {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    border-radius: 50%;
+    background-color: #D9D9D9;
+    cursor: pointer;
+}
+
+.opcion-pago input:checked {
+    background-color: var(--color-primary);
+}
+
+.opcion-pago input:focus-visible,
+.check-terminos input:focus-visible {
+    outline: 3px solid rgba(73, 188, 229, 0.6);
+    outline-offset: 2px;
+}
+
+.panel-pago {
+    background-color: var(--color-white);
+    border: 1.5px solid var(--color-secondary);
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+.panel-pago[hidden] {
+    display: none;
+}
+
+.aviso-seguro {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0 0 1rem;
+    color: var(--color-primary);
+    font-size: 0.85rem;
+    font-weight: var(--font-medium);
+}
+
+.aviso-seguro svg {
+    flex: none;
+    margin-top: 2px;
+}
+
+.datos-banco {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1rem;
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+}
+
+.datos-banco dt {
+    font-weight: var(--font-semibold);
+}
+
+.datos-banco dd {
+    margin: 0;
+}
+
+.etiqueta-archivo {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: var(--font-medium);
+}
+
+/* ---------- Términos, trampa y botón ---------- */
+.terminos {
+    margin-top: 1.25rem;
+}
+
+.check-terminos {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+}
+
+.check-terminos input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+}
+
+.check-terminos a {
+    color: var(--color-primary);
+}
+
+/* Fuera de pantalla (no display:none, para que los bots lo vean) */
+.trampa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.acciones-pedido {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.estado-pedido {
+    color: var(--color-error);
+    font-size: 0.9rem;
+    font-weight: var(--font-medium);
+}
+
+
+.btn-pedido {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border: 0;
+    border-radius: 6px;
+    padding: 0.8rem 2.25rem;
+    font-family: var(--font-primary);
+    font-weight: var(--font-semibold);
+    font-size: 1rem;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.btn-pedido:hover:not(:disabled) {
+    background-color: #066a9a;
+    color: var(--color-white);
+}
+
+.btn-pedido:focus-visible {
+    outline: 3px solid rgba(73, 188, 229, 0.6);
+    outline-offset: 2px;
+}
+
+.btn-pedido:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.confirmacion {
+    padding: 3rem 0 2rem;
+}
+
+.confirmacion:focus {
+    outline: none;
+}
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 768px) {
+    .opciones-pago {
+        flex-direction: row;
+        gap: 2.5rem;
+    }
+    .mapa-entrega {
+        height: 400px;
+    }
+}
+
+/* Nota informativa de la versión por WhatsApp */
+.nota-pedido {
+    margin: 1.25rem 0 0;
+    padding: 0.9rem 1rem;
+    background-color: var(--color-white);
+    border-left: 4px solid var(--color-secondary);
+    border-radius: 6px;
+    color: #0B3A5B;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* ---------- Pago en el sitio apagado + pedido por WhatsApp ---------- */
+.etiqueta-proximamente {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.25rem 0.8rem;
+    background-color: var(--color-secondary);
+    color: #0B3A5B;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: var(--font-semibold);
+}
+
+.pago-apagado {
+    opacity: 0.5;
+}
+
+.pago-apagado,
+.pago-apagado * {
+    cursor: not-allowed;
+}
+
+.aviso-no-disponible {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    background-color: var(--color-white);
+    border-left: 4px solid #E6A100;
+    border-radius: 6px;
+    color: #0B3A5B;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.aviso-no-disponible[hidden] {
+    display: none;
+}
+
+.botones-pedido {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Botón del pago en el sitio mientras está apagado */
+.btn-pedido.btn-apagado,
+.btn-pedido.btn-apagado:hover {
+    background-color: #8E9DA8;
+    color: var(--color-white);
+    cursor: not-allowed;
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #128C7E;
+    color: var(--color-white);
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+    background-color: #0E7165;
+    color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+    .botones-pedido {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+}
+
+.aviso-no-disponible.resaltar {
+    animation: resaltar-aviso 1.2s ease;
+}
+
+@keyframes resaltar-aviso {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(230, 161, 0, 0); }
+    30%      { box-shadow: 0 0 0 5px rgba(230, 161, 0, 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aviso-no-disponible.resaltar {
+        animation: none;
+        outline: 3px solid #E6A100;
+    }
+}
+
+/* Enlace para volver a Productos y Servicios (página de pedido) */
+.enlace-volver {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    color: var(--color-white);
+    font-size: 0.9rem;
+    font-weight: var(--font-medium);
+    text-underline-offset: 3px;
+}
+
+.enlace-volver:hover {
+    color: var(--color-white);
+}
+
+/* Espacios de fotografía: no se superponen imágenes ni fondos duplicados. */
+.card-domicilio{background:transparent;min-height:260px;justify-content:stretch;display:block}
+.photo-placeholder--domicilio{min-height:260px;height:100%;border-radius:20px 20px 0 0}
+.card-domicilio__texto{background:var(--color-primary);font-size:.95rem;padding:1rem 1.25rem}
+.card-cisterna{display:flex;flex-direction:column;justify-content:stretch;aspect-ratio:auto;min-height:310px}
+.card-cisterna::before{display:none}
+.photo-placeholder--cisterna{flex:1;min-height:220px;border:0;border-radius:0}
+.card-cisterna__capacidad{position:relative;left:auto;bottom:auto;background:var(--color-primary);padding:1rem;text-align:center;font-size:1rem}
+
+/* Imágenes editables de Agua a domicilio y cisternas. */
+.photo-slot{display:block;width:100%;object-fit:cover;}
+.photo-slot--domicilio{min-height:260px;height:100%;width:100%;border-radius:20px 20px 0 0;}
+.photo-slot--cisterna{flex:1;min-height:220px;height:220px;width:100%;border-radius:0;}

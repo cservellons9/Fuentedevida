@@ -1,0 +1,584 @@
+
+/* ==========================================
+   NOSOTROS - FUENTE DE VIDA
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-primary);
+    background: var(--color-bg);
+}
+
+main {
+    width: 100%;
+    background: var(--color-bg);
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.nosotros-hero {
+    position: relative;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 3.5rem 2rem 8rem;
+    overflow: hidden;
+}
+
+.nosotros-hero__contenido {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.nosotros-hero__texto {
+    flex: 1 1 380px;
+    text-align: center;
+}
+
+.nosotros-hero__titulo {
+    color: var(--color-white);
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    font-weight: var(--font-bold);
+    margin-bottom: 1rem;
+}
+
+.nosotros-hero__descripcion {
+    color: var(--color-white);
+    font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    font-weight: var(--font-medium);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.nosotros-boton {
+    display: inline-block;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    font-size: 1rem;
+    font-weight: var(--font-bold);
+    padding: 0.8rem 1.5rem;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nosotros-boton:hover {
+    background: var(--color-white);
+    color: var(--color-primary);
+}
+
+/* Imagen del hero: rectangular con esquinas redondeadas */
+
+.nosotros-hero__logo {
+    display: block;
+    flex: 0 1 520px;
+    width: 100%;
+    max-width: 520px;
+    height: 325px;
+    object-fit: cover;
+    border-radius: 28px;
+    background: transparent;
+    padding: 0;
+}
+
+.nosotros-hero__ola {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 110px;
+    fill: var(--color-bg);
+}
+
+/* ==========================================
+   SUBTÍTULOS
+========================================== */
+
+.nosotros-subtitulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-primary);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: var(--font-bold);
+    text-align: center;
+}
+
+.nosotros-subtitulo::before,
+.nosotros-subtitulo::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.nosotros-subtitulo--centrado {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+}
+
+/* ==========================================
+   NUESTRA HISTORIA
+========================================== */
+
+.nosotros-historia {
+    max-width: 1050px;
+    margin: 2.5rem auto 0;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nosotros-historia__foto {
+    flex: 0 1 42%;
+    width: 42%;
+    max-width: 420px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+.nosotros-historia__texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.nosotros-historia__texto .nosotros-subtitulo {
+    margin-bottom: 1.5rem;
+}
+
+.nosotros-historia__texto p {
+    color: #172D3A;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+/* ==========================================
+   SERVICIOS
+========================================== */
+
+.nosotros-servicios {
+    max-width: 1050px;
+    margin: 4rem auto 0;
+    padding: 0 2rem;
+}
+
+.nosotros-servicios__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+}
+
+.nosotros-card {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 9px;
+    padding: 1.3rem 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.nosotros-card__icono {
+    display: block;
+    font-size: 2.3rem;
+    color: var(--color-white);
+    margin-bottom: 0.4rem;
+}
+
+.nosotros-card h3 {
+    font-size: 0.9rem;
+    font-weight: var(--font-bold);
+    line-height: 1.4;
+    margin: 0;
+}
+
+.nosotros-card p {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 230px;
+}
+
+/* ==========================================
+   NUESTRO COMPROMISO
+========================================== */
+
+.nosotros-compromiso {
+    max-width: 1050px;
+    margin: 4rem auto 0;
+    padding: 0 2rem;
+    display: flex;
+    align-items: stretch;
+}
+
+.nosotros-compromiso__caja {
+    flex: 0 1 48%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 2rem;
+    border-radius: 9px 0 0 9px;
+    position: relative;
+    z-index: 1;
+}
+
+.nosotros-compromiso__etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: var(--font-semibold);
+    margin: 0 0 1rem;
+}
+
+.nosotros-compromiso__etiqueta::after {
+    content: "";
+    flex: 1;
+    max-width: 80px;
+    height: 2px;
+    background: var(--color-white);
+}
+
+.nosotros-compromiso__titulo {
+    font-size: 1.6rem;
+    font-weight: var(--font-bold);
+    line-height: 1.25;
+    margin: 0 0 1rem;
+}
+
+.nosotros-compromiso__caja p {
+    font-size: 0.85rem;
+    font-weight: var(--font-medium);
+    line-height: 1.6;
+    margin: 0;
+    max-width: 350px;
+}
+
+.nosotros-compromiso__foto {
+    flex: 1 1 52%;
+    width: 52%;
+    min-width: 0;
+    height: 260px;
+    object-fit: cover;
+    margin: 0 0 0 -1rem;
+    border-radius: 14px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.nosotros-footer {
+    margin-top: 5rem;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--font-primary);
+}
+
+.nosotros-footer__contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 1.5rem;
+}
+
+.nosotros-footer__marca {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.nosotros-footer__logo-caja {
+    width: 140px;
+    height: 90px;
+    padding: 0.8rem;
+    background: var(--color-white);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nosotros-footer__logo {
+    width: 100%;
+    max-height: 70px;
+    object-fit: contain;
+}
+
+.nosotros-footer__marca p {
+    max-width: 280px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.nosotros-footer__columnas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.nosotros-footer__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.nosotros-footer__col h4 {
+    color: var(--color-secondary);
+    font-size: 1.1rem;
+    font-weight: var(--font-bold);
+    margin: 0 0 0.3rem;
+}
+
+.nosotros-footer__col a {
+    color: var(--color-white);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.nosotros-footer__col a:hover {
+    color: var(--color-secondary);
+}
+
+.nosotros-footer__copyright {
+    max-width: 1000px;
+    margin: 2rem auto 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media (max-width: 900px) {
+
+    .nosotros-hero__contenido {
+        gap: 2rem;
+    }
+
+    .nosotros-hero__logo {
+        flex: 0 1 420px;
+        max-width: 420px;
+        height: 280px;
+    }
+
+    .nosotros-historia {
+        gap: 1.5rem;
+    }
+
+    .nosotros-historia__foto {
+        height: 220px;
+    }
+
+    .nosotros-servicios__lista {
+        gap: 0.8rem;
+    }
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 767px) {
+
+    .nosotros-hero {
+        padding: 2.5rem 1.2rem 6rem;
+    }
+
+    .nosotros-hero__contenido {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+
+    .nosotros-hero__texto {
+        flex: auto;
+        max-width: 440px;
+    }
+
+    .nosotros-hero__titulo {
+        margin-bottom: 0.8rem;
+    }
+
+    .nosotros-hero__descripcion {
+        margin-bottom: 1.2rem;
+    }
+
+    .nosotros-hero__logo {
+        flex: none;
+        width: 100%;
+        max-width: 420px;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 24px;
+    }
+
+    .nosotros-hero__ola {
+        height: 75px;
+    }
+
+    /* Historia */
+
+    .nosotros-historia {
+        flex-direction: column;
+        padding: 0 1.2rem;
+        margin-top: 2rem;
+        gap: 1.5rem;
+    }
+
+    .nosotros-historia__foto {
+        width: 100%;
+        max-width: 420px;
+        height: 230px;
+        flex: none;
+    }
+
+    .nosotros-historia__texto {
+        width: 100%;
+    }
+
+    .nosotros-historia__texto .nosotros-subtitulo {
+        margin-bottom: 1rem;
+    }
+
+    .nosotros-historia__texto p {
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    /* Servicios */
+
+    .nosotros-servicios {
+        margin-top: 3.5rem;
+        padding: 0 1.2rem;
+    }
+
+    .nosotros-subtitulo--centrado {
+        margin-bottom: 1.5rem;
+    }
+
+    .nosotros-servicios__lista {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .nosotros-card {
+        width: 100%;
+        padding: 1.3rem;
+    }
+
+    .nosotros-card h3 {
+        font-size: 1rem;
+    }
+
+    .nosotros-card p {
+        font-size: 0.8rem;
+    }
+
+    /* Compromiso */
+
+    .nosotros-compromiso {
+        flex-direction: column;
+        padding: 0 1.2rem;
+        margin-top: 3.5rem;
+        gap: 0;
+    }
+
+    .nosotros-compromiso__caja {
+        flex: auto;
+        width: 100%;
+        padding: 1.5rem;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .nosotros-compromiso__foto {
+        flex: none;
+        width: 100%;
+        height: 230px;
+        margin: 0;
+        border-radius: 0 0 12px 12px;
+    }
+
+    /* Footer */
+
+    .nosotros-footer {
+        margin-top: 4rem;
+    }
+
+    .nosotros-footer__columnas {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .nosotros-footer__marca {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 400px) {
+
+    .nosotros-hero {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .nosotros-hero__logo {
+        width: 100%;
+        max-width: 350px;
+        height: 220px;
+        border-radius: 20px;
+    }
+
+    .nosotros-historia__foto {
+        height: 200px;
+    }
+
+    .nosotros-subtitulo {
+        gap: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .nosotros-compromiso__titulo {
+        font-size: 1.4rem;
+    }
+
+    .nosotros-footer__contenido {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
